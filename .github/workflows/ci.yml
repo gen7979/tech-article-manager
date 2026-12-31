@@ -36,7 +36,7 @@ jobs:
   gitleaks:
     runs-on: ubuntu-latest
     steps:
-      # 過去のコミットも調べるため、履歴をすべて取ってくる
+      # PR に含まれるコミットをすべて調べるため、履歴を取ってくる
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
