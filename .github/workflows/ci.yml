@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # コードを取ってくる
+      - uses: actions/checkout@v7
+
+      # pnpm と Node.js を用意し、依存を入れる（版は package.json と .nvmrc に従う）
+      - uses: pnpm/setup@v3
+        with:
+          require-lockfile: true
+
+      # 整形・Lint・型チェック
+      - run: pnpm run check
+
+      # 全パッケージの単体テスト
+      - run: pnpm -r run test
+
+      # api だけにある E2E テスト
+      - run: pnpm --filter api run test:e2e
+
+      # 全パッケージのビルド
+      - run: pnpm -r run build
+
+  # 秘密情報の検査（test と並行して動く）
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      # 過去のコミットも調べるため、履歴をすべて取ってくる
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 権限が読み取りだけなので、PR へのコメントは使わない
+          GITLEAKS_ENABLE_COMMENTS: false
