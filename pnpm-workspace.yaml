@@ -1,6 +1,10 @@
 packages:
-  - "apps/*"
-  - "infra"
+  - 'apps/*'
+  - 'infra'
+
+# Nest CLI が TypeScript 7 に対応していないため、全パッケージを 6.0 にそろえる
+catalog:
+  typescript: '~6.0.3'
 
 allowBuilds:
   esbuild: false
