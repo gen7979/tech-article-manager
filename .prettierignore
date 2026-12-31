@@ -1,0 +1,6 @@
+dist/
+coverage/
+cdk.out/
+pnpm-lock.yaml
+# 日本語の表などが広く書き換わるため、文書は整形しない
+*.md
